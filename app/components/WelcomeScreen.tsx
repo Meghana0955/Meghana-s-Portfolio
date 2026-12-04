@@ -113,7 +113,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
               <span
                 key={i}
                 aria-hidden
-                className="inline-block overflow-hidden pb-[0.05em] -mb-[0.05em]"
+                className="inline-block overflow-hidden pb-0 -mb-[0.02em]"
               >
                 <span
                   ref={(el) => { letterRefs.current[i] = el; }}
@@ -126,7 +126,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
           </h1>
           <p
             ref={quoteRef}
-            className="mt-1 max-w-[90vw] text-center font-serif text-xl italic leading-none text-[#4B4673] sm:mt-2 sm:text-4xl"
+            className="mt-0 max-w-[90vw] text-center font-serif text-xl italic leading-none text-[#4B4673] sm:-mt-1 sm:text-4xl"
           >
             To my portfolio
           </p>
