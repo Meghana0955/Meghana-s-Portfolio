@@ -3,47 +3,72 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
-/** Plum intro: name fades up, a coral bar fills, then the screen irises shut. */
 export default function WelcomeScreen({ onComplete }: { onComplete: () => void }) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const tagRef = useRef<HTMLParagraphElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+  const topMetaRef = useRef<HTMLDivElement>(null);
+  const bottomMetaRef = useRef<HTMLDivElement>(null);
+  const loadingRef = useRef<HTMLSpanElement>(null);
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [visible, setVisible] = useState(true);
 
+  const greeting = 'WELCOME'.split('');
+
   useEffect(() => {
+    // Reduced motion: skip the choreography, show briefly, then hand off.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const t = setTimeout(() => {
         setVisible(false);
         onComplete();
-      }, 300);
+      }, 400);
       return () => clearTimeout(t);
     }
 
     const ctx = gsap.context(() => {
-      gsap.set([nameRef.current, tagRef.current], { opacity: 0, y: 24 });
-      gsap.set(barRef.current, { scaleX: 0 });
-      gsap.set(overlayRef.current, { clipPath: 'circle(150% at 50% 50%)' });
+      // start hidden / dimmed
+      gsap.set(letterRefs.current, { yPercent: 115, opacity: 0.3, color: '#B3AEA3' });
+      gsap.set([topMetaRef.current, quoteRef.current, bottomMetaRef.current], { opacity: 0, y: 14 });
+
+      // Loading label: soft breathing pulse while the word fills.
+      gsap.to(loadingRef.current, {
+        opacity: 0.35,
+        duration: 0.8,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 0.8,
+      });
 
       gsap.timeline({
         onComplete: () => {
+          // Hand off to the hero, then the column panels swipe up one by one.
           onComplete();
-          gsap.to(overlayRef.current, {
-            clipPath: 'circle(0% at 50% 50%)',
-            duration: 0.9,
-            ease: 'power3.inOut',
-            onComplete: () => setVisible(false),
-          });
+          gsap.timeline({ onComplete: () => setVisible(false) })
+            .to(contentRef.current, { opacity: 0, y: -28, duration: 0.4, ease: 'power2.in' }, 0)
+            .to(panelRefs.current, {
+              yPercent: -100,
+              duration: 0.7,
+              ease: 'power4.inOut',
+              stagger: 0.09,
+            }, 0.2);
         },
       })
-        .to(nameRef.current, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.1)
-        .to(tagRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, 0.4)
-        .to(barRef.current, { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, 0.5)
-        .to({}, { duration: 0.2 });
+        // corner meta rows
+        .to(topMetaRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.15)
+        .to(bottomMetaRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.25)
+        // greeting: per-letter masked slide-up, still dimmed
+        .to(letterRefs.current, { yPercent: 0, duration: 0.7, ease: 'power4.out', stagger: 0.05 }, 0.3)
+        .to(quoteRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '-=0.3')
+        // the loader: WELCOME ignites letter by letter as the progress meter
+        .to(letterRefs.current, { opacity: 1, color: '#131110', duration: 0.35, ease: 'power1.inOut', stagger: 0.2 }, '-=0.15')
+        // hold for a beat before the panels lift
+        .to({}, { duration: 0.3 });
     });
 
     return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!visible) return null;
@@ -51,20 +76,75 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[500] flex flex-col items-center justify-center bg-mist px-6 text-center select-none"
+      className="fixed inset-0 z-[500] will-change-transform"
     >
-      <h1
-        ref={nameRef}
-        className="font-serif text-[clamp(3rem,11vw,8rem)] leading-none tracking-tight text-ink"
+      {/* Column panels — the exit swipes them up one by one; the 1px overlap
+          hides subpixel seams between them while idle */}
+      <div aria-hidden className="absolute inset-0 flex">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            ref={(el) => { panelRefs.current[i] = el; }}
+            className="flex-1 -ml-px first:ml-0 bg-gradient-to-b from-[#F6F3EC] to-[#EAE6DE] will-change-transform"
+          />
+        ))}
+      </div>
+      <div
+        ref={contentRef}
+        className="relative h-full w-full flex flex-col justify-between overflow-hidden px-6 sm:px-10 lg:px-16 py-7 sm:py-8"
       >
-        Meghana <span className="italic text-ink/50">N</span>
-      </h1>
-      <p ref={tagRef} className="mt-5 text-sm tracking-[0.2em] text-ink/50 sm:text-base">
-        Data Science · Machine Learning · AI
-      </p>
-      <span className="mt-10 block h-[3px] w-48 overflow-hidden rounded-full bg-ink/10">
-        <span ref={barRef} className="block h-full w-full origin-left rounded-full bg-ink" />
-      </span>
+
+        {/* Top meta row */}
+        <div
+          ref={topMetaRef}
+          className="flex items-center justify-between relative font-serif text-sm italic tracking-wide text-[#6B665E] select-none"
+        >
+          <span>Meghana N</span>
+          <span>2026</span>
+        </div>
+
+        {/* Center: greeting + quote */}
+        <div className="relative flex flex-col items-center gap-0 select-none">
+          <h1
+            aria-label="Welcome"
+            className="flex justify-center text-[clamp(3rem,12vw,11rem)] font-serif font-medium tracking-tight leading-[0.9] text-[#B3AEA3]"
+          >
+            {greeting.map((letter, i) => (
+              <span
+                key={i}
+                aria-hidden
+                className="inline-block overflow-hidden pb-0 -mb-[0.02em]"
+              >
+                <span
+                  ref={(el) => { letterRefs.current[i] = el; }}
+                  className="inline-block will-change-transform"
+                >
+                  {letter}
+                </span>
+              </span>
+            ))}
+          </h1>
+          <p
+            ref={quoteRef}
+            className="mt-0 max-w-[90vw] text-center font-serif text-xl italic leading-none text-[#3A3631] sm:-mt-1 sm:text-4xl"
+          >
+            To my portfolio
+          </p>
+        </div>
+
+        {/* Bottom: quiet loading label */}
+        <div
+          ref={bottomMetaRef}
+          className="relative flex items-center justify-center select-none"
+        >
+          <span
+            ref={loadingRef}
+            className="glass rounded-full px-6 py-2 font-serif text-sm italic tracking-wide text-[#6B665E]"
+          >
+            Loading
+          </span>
+        </div>
+      </div>
     </div>
   );
 }

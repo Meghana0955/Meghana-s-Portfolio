@@ -51,7 +51,7 @@ export default function Header() {
         <div
           ref={barRef}
           style={{ opacity: 0 }}
-          className="flex w-full max-w-3xl items-center justify-between rounded-full border border-ink/10 bg-paper/80 py-2 pl-5 pr-2 shadow-[0_10px_40px_-18px_rgba(34,16,58,0.45)] backdrop-blur-xl"
+          className="flex w-full max-w-3xl items-center justify-between rounded-full border border-ink/10 bg-paper/80 py-2 pl-5 pr-2 shadow-[0_10px_40px_-18px_rgba(19,17,16,0.3)] backdrop-blur-xl"
         >
           <button
             onClick={() => go('home')}

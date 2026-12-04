@@ -2,17 +2,16 @@
 import React from 'react';
 
 const SKILLS = [
-  { title: 'Programming', items: ['Python', 'SQL', 'Java'], tone: 'bg-mist' },
-  { title: 'Core CS', items: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'DBMS'], tone: 'bg-blush' },
-  { title: 'Data Science', items: ['Pandas', 'NumPy', 'Scikit-learn', 'Data Preprocessing', 'Exploratory Data Analysis', 'Machine Learning'], tone: 'bg-blush' },
-  { title: 'Data Visualization', items: ['Power BI', 'Data Visualization', 'Dashboards'], tone: 'bg-mist' },
-  { title: 'AI & Deep Learning', items: ['GANs', 'Computer Vision', 'NLP', 'RAG', 'Large Language Models'], tone: 'bg-blush' },
-  { title: 'Databases & Tools', items: ['MySQL', 'MongoDB', 'SQLite', 'Git', 'GitHub', 'Google Colab'], tone: 'bg-lilac' },
+  { title: 'APIs & Integration', items: ['REST APIs', 'FastAPI', 'Flask', 'OpenAPI/Swagger', 'OAuth (Google Sign-In)', 'Third-Party API Integration'], tone: 'bg-mist' },
+  { title: 'Programming', items: ['Python', 'SQL', 'TypeScript'], tone: 'bg-blush' },
+  { title: 'Cloud & Deployment', items: ['Docker', 'Vercel', 'Render', 'Git', 'GitHub', 'GitHub Actions (CI/CD)'], tone: 'bg-lilac' },
+  { title: 'AI & Machine Learning', items: ['RAG', 'Google Gemini API', 'pgvector', 'Open Knowledge Format', 'Prompt Engineering', 'Scikit-learn', 'TensorFlow/Keras', 'OpenCV', 'MediaPipe', 'Transfer Learning'], tone: 'bg-blush' },
+  { title: 'Data & Databases', items: ['Pandas', 'NumPy', 'Power BI', 'EDA', 'PostgreSQL', 'MongoDB', 'MySQL'], tone: 'bg-mist' },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="bg-white">
+    <section id="about">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:py-32">
         <p className="reveal mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">About me</p>
 
@@ -25,23 +24,24 @@ export default function About() {
               <p>
                 I&apos;m <strong className="font-semibold text-ink">Meghana N</strong>, a final-year B.Tech student in{' '}
                 <strong className="font-semibold text-ink">Computer Science Engineering (Data Science)</strong> at
-                Dayananda Sagar University, Bangalore, with a CGPA of{' '}
+                Dayananda Sagar University, Bengaluru, with a CGPA of{' '}
                 <strong className="font-semibold text-ink">9.17/10</strong>.
               </p>
               <p>
-                I have hands-on experience with Python, SQL, data analysis, machine learning, deep learning and
-                AI-based applications. My projects span data preprocessing, model development, databases, REST APIs
-                and data visualization.
+                I focus on <strong className="font-semibold text-ink">technical solution design</strong>:
+                translating requirements into working systems, integrating third-party APIs and deploying to
+                production with Python and FastAPI.
               </p>
               <p>
-                With a strong foundation in DBMS, statistics and problem solving, I&apos;m interested in applying
-                data science to real-world business problems.
+                I&apos;ve gathered requirements directly from customers in the field and presented
+                proof-of-concept solutions at national and international hackathons. I&apos;m currently looking
+                for a <strong className="font-semibold text-ink">Junior Solutions Architect Intern</strong> role.
               </p>
-            </div>
+              </div>
           </div>
 
           {/* Education card */}
-          <aside className="reveal self-start rounded-3xl bg-mist p-8 text-ink">
+          <aside className="reveal self-start glass glow rounded-3xl p-8 text-ink">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/50">Education</p>
             <h3 className="mt-4 font-serif text-2xl leading-snug">Dayananda Sagar University</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink/70">
@@ -51,7 +51,7 @@ export default function About() {
               <span className="text-ink/60">Aug 2023 – May 2027</span>
               <span className="rounded-full bg-ink px-3 py-1 font-semibold text-white">CGPA 9.17</span>
             </div>
-            <p className="mt-4 text-xs uppercase tracking-[0.18em] text-ink/40">Bangalore, India</p>
+            <p className="mt-4 text-xs uppercase tracking-[0.18em] text-ink/40">Bengaluru, India</p>
           </aside>
         </div>
 
@@ -61,11 +61,11 @@ export default function About() {
         </h3>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SKILLS.map((group) => (
-            <div key={group.title} className={`reveal lift rounded-3xl p-7 ${group.tone}`}>
+            <div key={group.title} className={`reveal lift glass glow rounded-3xl p-7`}>
               <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink">{group.title}</h4>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li key={item} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-ink/80">
+                  <li key={item} className="rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-medium text-ink/80">
                     {item}
                   </li>
                 ))}
