@@ -7,7 +7,6 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
   const overlayRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const wrapRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const quoteRef = useRef<HTMLParagraphElement>(null);
   const topMetaRef = useRef<HTMLDivElement>(null);
   const bottomMetaRef = useRef<HTMLDivElement>(null);
@@ -30,7 +29,6 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
     const ctx = gsap.context(() => {
       // start hidden / dimmed
       gsap.set(letterRefs.current, { yPercent: 115, opacity: 0.3, color: '#8E88B0' });
-      gsap.set(wrapRefs.current, { filter: 'drop-shadow(0 0 0px rgba(139,120,240,0))' });
       gsap.set([topMetaRef.current, quoteRef.current, bottomMetaRef.current], { opacity: 0, y: 14 });
 
       // Loading label: soft breathing pulse while the word fills.
@@ -65,16 +63,6 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         .to(quoteRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '-=0.3')
         // the loader: WELCOME ignites letter by letter as the progress meter
         .to(letterRefs.current, { opacity: 1, color: '#1B1830', duration: 0.35, ease: 'power1.inOut', stagger: 0.2 }, '-=0.15')
-        .to(
-          wrapRefs.current,
-          {
-            filter: 'drop-shadow(0 0 14px rgba(139,120,240,0.65)) drop-shadow(0 0 36px rgba(139,120,240,0.4))',
-            duration: 0.35,
-            ease: 'power1.inOut',
-            stagger: 0.2,
-          },
-          '<',
-        )
         // hold for a beat before the panels lift
         .to({}, { duration: 0.3 });
     });
@@ -105,10 +93,6 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         ref={contentRef}
         className="relative h-full w-full flex flex-col justify-between overflow-hidden px-6 sm:px-10 lg:px-16 py-7 sm:py-8"
       >
-        {/* soft glowing orbs */}
-        <div aria-hidden className="blob pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-[#CFC6F7]/70 blur-3xl" />
-        <div aria-hidden className="blob pointer-events-none absolute -right-20 bottom-1/4 h-96 w-96 rounded-full bg-[#BFDDF5]/70 blur-3xl [animation-delay:-5s]" />
-        <div aria-hidden className="blob pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F4CFE6]/50 blur-3xl [animation-delay:-9s]" />
 
         {/* Top meta row */}
         <div
@@ -129,7 +113,6 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
               <span
                 key={i}
                 aria-hidden
-                ref={(el) => { wrapRefs.current[i] = el; }}
                 className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em]"
               >
                 <span
