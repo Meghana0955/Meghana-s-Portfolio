@@ -15,7 +15,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
   const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [visible, setVisible] = useState(true);
 
-  const greeting = 'MEGHANA'.split('');
+  const greeting = 'WELCOME'.split('');
 
   useEffect(() => {
     // Reduced motion: skip the choreography, show briefly, then hand off.
@@ -115,7 +115,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
           ref={topMetaRef}
           className="flex items-center justify-between relative text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.3em] text-[#6F6A93] select-none"
         >
-          <span>Meghana N — Portfolio</span>
+          <span>Meghana N</span>
           <span>2026</span>
         </div>
 
@@ -143,9 +143,9 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
           </h1>
           <p
             ref={quoteRef}
-            className="max-w-[90vw] text-center text-[11px] sm:text-xs font-medium uppercase tracking-[0.35em] text-[#6F6A93]"
+            className="max-w-[90vw] text-center text-sm sm:text-lg font-medium uppercase tracking-[0.5em] text-[#4B4673]"
           >
-            Designing AI systems that ship.
+            To my portfolio
           </p>
         </div>
 
