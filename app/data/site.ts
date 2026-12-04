@@ -9,6 +9,5 @@ export const SITE = {
   githubHandle: 'Meghana0955',
   linkedin: 'https://www.linkedin.com/in/meghanan17/',
   linkedinHandle: 'meghanan17',
-  portfolio: 'https://meghana-s-portfolio-seven.vercel.app',
   resume: '/Meghana_N.pdf',
 } as const;

@@ -10,7 +10,6 @@ const LINKS = [
   { label: 'Phone', handle: SITE.phone, href: SITE.phoneHref },
   { label: 'GitHub', handle: SITE.githubHandle, href: SITE.github },
   { label: 'LinkedIn', handle: SITE.linkedinHandle, href: SITE.linkedin },
-  { label: 'Portfolio', handle: 'meghana-s-portfolio-seven.vercel.app', href: SITE.portfolio },
 ];
 
 export default function Connect() {
