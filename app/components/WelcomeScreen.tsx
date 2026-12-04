@@ -97,23 +97,23 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         {/* Top meta row */}
         <div
           ref={topMetaRef}
-          className="flex items-center justify-between relative text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.3em] text-[#6F6A93] select-none"
+          className="flex items-center justify-between relative font-serif text-sm italic tracking-wide text-[#6F6A93] select-none"
         >
           <span>Meghana N</span>
           <span>2026</span>
         </div>
 
         {/* Center: greeting + quote */}
-        <div className="relative flex flex-col items-center gap-5 select-none">
+        <div className="relative flex flex-col items-center gap-0 select-none">
           <h1
             aria-label="Welcome"
-            className="flex justify-center text-[clamp(3rem,12vw,11rem)] font-semibold uppercase tracking-tight leading-none text-[#8E88B0]"
+            className="flex justify-center text-[clamp(3rem,12vw,11rem)] font-serif font-medium tracking-tight leading-[0.9] text-[#8E88B0]"
           >
             {greeting.map((letter, i) => (
               <span
                 key={i}
                 aria-hidden
-                className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em]"
+                className="inline-block overflow-hidden pb-[0.05em] -mb-[0.05em]"
               >
                 <span
                   ref={(el) => { letterRefs.current[i] = el; }}
@@ -126,7 +126,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
           </h1>
           <p
             ref={quoteRef}
-            className="max-w-[90vw] text-center text-sm sm:text-lg font-medium uppercase tracking-[0.5em] text-[#4B4673]"
+            className="mt-1 max-w-[90vw] text-center font-serif text-xl italic leading-none text-[#4B4673] sm:mt-2 sm:text-4xl"
           >
             To my portfolio
           </p>
@@ -139,7 +139,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         >
           <span
             ref={loadingRef}
-            className="glass rounded-full px-6 py-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.3em] text-[#6F6A93]"
+            className="glass rounded-full px-6 py-2 font-serif text-sm italic tracking-wide text-[#6F6A93]"
           >
             Loading
           </span>
