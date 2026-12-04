@@ -1,12 +1,12 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 
-const ROLES = ['Data Science', 'Machine Learning', 'RAG & LLM apps', 'Computer Vision'];
+const ROLES = ['Solution Design', 'RAG & LLM apps', 'API Integration', 'Computer Vision'];
 
 const STATS = [
   { value: '9.17', label: 'CGPA' },
-  { value: '3', label: 'AI projects' },
-  { value: '4', label: 'Awards' },
+  { value: '3', label: 'Featured projects' },
+  { value: '4', label: 'Hackathon honours' },
   { value: '3', label: 'Certifications' },
 ];
 
@@ -38,8 +38,8 @@ export default function Hero() {
           <h1 className="reveal font-serif text-[clamp(2.8rem,7.5vw,6rem)] font-medium leading-[1.02] tracking-tight text-ink">
             Hi, I&apos;m Meghana.
             <br />
-            I turn data into{' '}
-            <span className="italic text-coral">decisions</span>.
+            I design AI systems that{' '}
+            <span className="italic text-coral">ship</span>.
           </h1>
 
           <p className="reveal mt-7 flex items-center gap-3 text-lg text-ink/70 sm:text-xl">
@@ -50,10 +50,9 @@ export default function Hero() {
           </p>
 
           <p className="reveal mt-6 max-w-xl text-base leading-relaxed text-ink/65 sm:text-lg">
-            Final-year B.Tech student in Computer Science (Data Science) who builds machine learning,
-            deep learning and AI-based applications — from data preprocessing and model development
-            to REST APIs and dashboards.
-          </p>
+            Final-year Computer Science (Data Science) student who turns requirements into working
+            systems — integrating third-party APIs, building RAG applications and deploying them to
+            production with Python and FastAPI.</p>
 
           <div className="reveal mt-9 flex flex-wrap items-center gap-4">
             <button

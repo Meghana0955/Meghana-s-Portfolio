@@ -2,12 +2,11 @@
 import React from 'react';
 
 const SKILLS = [
-  { title: 'Programming', items: ['Python', 'SQL', 'Java'], tone: 'bg-mist' },
-  { title: 'Core CS', items: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'DBMS'], tone: 'bg-blush' },
-  { title: 'Data Science', items: ['Pandas', 'NumPy', 'Scikit-learn', 'Data Preprocessing', 'Exploratory Data Analysis', 'Machine Learning'], tone: 'bg-blush' },
-  { title: 'Data Visualization', items: ['Power BI', 'Data Visualization', 'Dashboards'], tone: 'bg-mist' },
-  { title: 'AI & Deep Learning', items: ['GANs', 'Computer Vision', 'NLP', 'RAG', 'Large Language Models'], tone: 'bg-blush' },
-  { title: 'Databases & Tools', items: ['MySQL', 'MongoDB', 'SQLite', 'Git', 'GitHub', 'Google Colab'], tone: 'bg-lilac' },
+  { title: 'APIs & Integration', items: ['REST APIs', 'FastAPI', 'Flask', 'OpenAPI/Swagger', 'OAuth (Google Sign-In)', 'Third-Party API Integration'], tone: 'bg-mist' },
+  { title: 'Programming', items: ['Python', 'SQL', 'TypeScript'], tone: 'bg-blush' },
+  { title: 'Cloud & Deployment', items: ['Docker', 'Vercel', 'Render', 'Git', 'GitHub', 'GitHub Actions (CI/CD)'], tone: 'bg-lilac' },
+  { title: 'AI & Machine Learning', items: ['RAG', 'Google Gemini API', 'pgvector', 'Open Knowledge Format', 'Prompt Engineering', 'Scikit-learn', 'TensorFlow/Keras', 'OpenCV', 'MediaPipe', 'Transfer Learning'], tone: 'bg-blush' },
+  { title: 'Data & Databases', items: ['Pandas', 'NumPy', 'Power BI', 'EDA', 'PostgreSQL', 'MongoDB', 'MySQL'], tone: 'bg-mist' },
 ];
 
 export default function About() {
@@ -29,15 +28,16 @@ export default function About() {
                 <strong className="font-semibold text-ink">9.17/10</strong>.
               </p>
               <p>
-                I have hands-on experience with Python, SQL, data analysis, machine learning, deep learning and
-                AI-based applications. My projects span data preprocessing, model development, databases, REST APIs
-                and data visualization.
+                I focus on <strong className="font-semibold text-ink">technical solution design</strong>:
+                translating requirements into working systems, integrating third-party APIs and deploying to
+                production with Python and FastAPI.
               </p>
               <p>
-                With a strong foundation in DBMS, statistics and problem solving, I&apos;m interested in applying
-                data science to real-world business problems.
+                I&apos;ve gathered requirements directly from customers in the field and presented
+                proof-of-concept solutions at national and international hackathons. I&apos;m currently looking
+                for a <strong className="font-semibold text-ink">Junior Solutions Architect Intern</strong> role.
               </p>
-            </div>
+              </div>
           </div>
 
           {/* Education card */}
