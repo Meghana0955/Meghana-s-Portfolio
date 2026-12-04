@@ -28,8 +28,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-4xl flex-col items-center justify-center px-6 pb-16 pt-32 text-center sm:px-10">
         <p className="reveal glass mb-8 inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium text-ink/70">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" style={{ animation: 'pulseDot 2.4s ease-in-out infinite' }} />
-          Open to opportunities · Bengaluru, India
+          Bengaluru, India
         </p>
 
         <h1 className="reveal font-serif text-[clamp(2.8rem,8vw,6.5rem)] font-medium leading-[1.02] tracking-tight text-ink">

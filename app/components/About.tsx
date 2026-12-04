@@ -34,8 +34,7 @@ export default function About() {
               </p>
               <p>
                 I&apos;ve gathered requirements directly from customers in the field and presented
-                proof-of-concept solutions at national and international hackathons. I&apos;m currently looking
-                for a <strong className="font-semibold text-ink">Junior Solutions Architect Intern</strong> role.
+                proof-of-concept solutions at national and international hackathons.
               </p>
               </div>
           </div>

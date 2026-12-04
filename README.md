@@ -2,7 +2,7 @@
 
 **Live site:** <https://meghana-s-portfolio-seven.vercel.app>
 
-Personal portfolio of Meghana N, a final-year B.Tech (Computer Science Engineering — Data Science) student at Dayananda Sagar University, Bengaluru, looking for a Junior Solutions Architect Intern role. Built with **Next.js 15**, **React 19**, **Tailwind CSS 4**, **GSAP** and **Framer Motion**.
+Personal portfolio of Meghana N, a final-year B.Tech (Computer Science Engineering — Data Science) student at Dayananda Sagar University, Bengaluru. Built with **Next.js 15**, **React 19**, **Tailwind CSS 4**, **GSAP** and **Framer Motion**.
 
 ## Sections
 
