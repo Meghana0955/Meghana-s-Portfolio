@@ -1,6 +1,6 @@
 # Meghana N — Portfolio
 
-Personal portfolio of Meghana N, a final-year B.Tech (Computer Science Engineering — Data Science) student at Dayananda Sagar University, Bangalore. Built with **Next.js 15**, **Tailwind CSS 4**, **GSAP** and **Framer Motion**.
+Personal portfolio of Meghana N, a final-year B.Tech (Computer Science Engineering — Data Science) student at Dayananda Sagar University, Bengaluru. Built with **Next.js 15**, **Tailwind CSS 4**, **GSAP** and **Framer Motion**.
 
 ## Sections
 

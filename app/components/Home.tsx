@@ -32,7 +32,7 @@ export default function Hero() {
         <div>
           <p className="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-medium text-ink/70 backdrop-blur">
             <span className="h-2 w-2 rounded-full bg-emerald-500" style={{ animation: 'pulseDot 2.4s ease-in-out infinite' }} />
-            Open to opportunities · Bangalore, India
+            Open to opportunities · Bengaluru, India
           </p>
 
           <h1 className="reveal font-serif text-[clamp(2.8rem,7.5vw,6rem)] font-medium leading-[1.02] tracking-tight text-ink">

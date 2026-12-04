@@ -22,7 +22,7 @@ const body = DM_Sans({
 export const metadata: Metadata = {
   title: "Meghana N — Data Science & AI Portfolio",
   description:
-    "Final-year B.Tech Computer Science (Data Science) student at Dayananda Sagar University, Bangalore — building with Python, SQL, machine learning, deep learning and RAG.",
+    "Final-year B.Tech Computer Science (Data Science) student at Dayananda Sagar University, Bengaluru — building with Python, SQL, machine learning, deep learning and RAG.",
   icons: { icon: "/icon.svg" },
 };
 

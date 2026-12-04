@@ -1,14 +1,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import { SITE } from '../data/site';
 
 type FieldName = 'name' | 'email' | 'message';
 
-const EMAIL = 'pnchethumeghu@gmail.com';
-// LinkedIn handle is read from the resume ("meghana − n") — confirm it's correct.
+const EMAIL = SITE.email;
 const LINKS = [
-  { label: 'GitHub', handle: 'Meghana0955', href: 'https://github.com/Meghana0955' },
-  { label: 'LinkedIn', handle: 'meghana-n', href: 'https://www.linkedin.com/in/meghana-n' },
+  { label: 'Phone', handle: SITE.phone, href: SITE.phoneHref },
+  { label: 'GitHub', handle: SITE.githubHandle, href: SITE.github },
+  { label: 'LinkedIn', handle: SITE.linkedinHandle, href: SITE.linkedin },
+  { label: 'Portfolio', handle: 'meghana-s-portfolio-seven.vercel.app', href: SITE.portfolio },
 ];
 
 export default function Connect() {
@@ -96,7 +98,7 @@ export default function Connect() {
                 <span aria-hidden className="flex h-11 w-11 items-center justify-center rounded-full bg-coral text-white">↗</span>
               </a>
             ))}
-            <p className="px-2 pt-2 text-sm text-ink/55">📍 Bangalore, India</p>
+            <p className="px-2 pt-2 text-sm text-ink/55">📍 {SITE.location}</p>
           </div>
 
           {/* Form */}
@@ -163,7 +165,7 @@ export default function Connect() {
       </div>
 
       <footer className="mx-auto mt-16 flex max-w-6xl flex-col items-center justify-between gap-2 border-t border-ink/10 px-6 py-8 text-sm text-ink/50 sm:flex-row sm:px-10">
-        <p>© 2026 Meghana N</p>
+        <p>© 2026 {SITE.name}</p>
         <p>Designed &amp; built by Meghana</p>
       </footer>
     </section>

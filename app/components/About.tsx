@@ -25,7 +25,7 @@ export default function About() {
               <p>
                 I&apos;m <strong className="font-semibold text-ink">Meghana N</strong>, a final-year B.Tech student in{' '}
                 <strong className="font-semibold text-ink">Computer Science Engineering (Data Science)</strong> at
-                Dayananda Sagar University, Bangalore, with a CGPA of{' '}
+                Dayananda Sagar University, Bengaluru, with a CGPA of{' '}
                 <strong className="font-semibold text-ink">9.17/10</strong>.
               </p>
               <p>
@@ -51,7 +51,7 @@ export default function About() {
               <span className="text-ink/60">Aug 2023 – May 2027</span>
               <span className="rounded-full bg-ink px-3 py-1 font-semibold text-white">CGPA 9.17</span>
             </div>
-            <p className="mt-4 text-xs uppercase tracking-[0.18em] text-ink/40">Bangalore, India</p>
+            <p className="mt-4 text-xs uppercase tracking-[0.18em] text-ink/40">Bengaluru, India</p>
           </aside>
         </div>
 
