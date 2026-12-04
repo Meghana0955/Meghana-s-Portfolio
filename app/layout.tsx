@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Playfair_Display, Poppins, Noto_Sans_Kannada } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import Header from "./components/Navigation";
 import { Analytics } from "@vercel/analytics/next";
 import SmoothScroll from "./components/SmoothScroll";
@@ -20,14 +20,6 @@ const body = Poppins({
   display: "swap",
 });
 
-// Used for the Kannada greeting on the welcome screen.
-const kannada = Noto_Sans_Kannada({
-  subsets: ["kannada"],
-  weight: ["400", "500"],
-  variable: "--font-kannada",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
   title: "Meghana N — Data Science & AI Portfolio",
   description:
@@ -42,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${body.variable} ${kannada.variable} antialiased`}>
+      <body className={`${display.variable} ${body.variable} antialiased`}>
         <SmoothScroll />
         <ScrollProgress />
         <Header />
