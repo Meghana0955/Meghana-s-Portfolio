@@ -3,79 +3,84 @@
 import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 
-const GREETINGS = ['Hello', 'Namaste', 'ನಮಸ್ಕಾರ', 'Welcome'];
-
-/**
- * Ink intro: greetings cycle (including Kannada for Bengaluru), the name rises
- * out of a mask while a counter runs to 100, then the whole screen slides up.
- */
 export default function WelcomeScreen({ onComplete }: { onComplete: () => void }) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const greetRef = useRef<HTMLParagraphElement>(null);
-  const nameRef = useRef<HTMLHeadingElement>(null);
-  const roleRef = useRef<HTMLParagraphElement>(null);
-  const countRef = useRef<HTMLSpanElement>(null);
-  const barRef = useRef<HTMLSpanElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const wrapRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const quoteRef = useRef<HTMLParagraphElement>(null);
+  const topMetaRef = useRef<HTMLDivElement>(null);
+  const bottomMetaRef = useRef<HTMLDivElement>(null);
+  const loadingRef = useRef<HTMLSpanElement>(null);
+  const panelRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [visible, setVisible] = useState(true);
 
+  const greeting = 'MEGHANA'.split('');
+
   useEffect(() => {
+    // Reduced motion: skip the choreography, show briefly, then hand off.
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const t = setTimeout(() => {
         setVisible(false);
         onComplete();
-      }, 300);
+      }, 400);
       return () => clearTimeout(t);
     }
 
     const ctx = gsap.context(() => {
-      const greet = greetRef.current!;
-      gsap.set(nameRef.current, { yPercent: 110 });
-      gsap.set(roleRef.current, { opacity: 0, y: 16 });
-      gsap.set(barRef.current, { scaleX: 0 });
+      // start hidden / dimmed
+      gsap.set(letterRefs.current, { yPercent: 115, opacity: 0.3, color: '#8E88B0' });
+      gsap.set(wrapRefs.current, { filter: 'drop-shadow(0 0 0px rgba(139,120,240,0))' });
+      gsap.set([topMetaRef.current, quoteRef.current, bottomMetaRef.current], { opacity: 0, y: 14 });
 
-      const tl = gsap.timeline({
+      // Loading label: soft breathing pulse while the word fills.
+      gsap.to(loadingRef.current, {
+        opacity: 0.35,
+        duration: 0.8,
+        ease: 'sine.inOut',
+        yoyo: true,
+        repeat: -1,
+        delay: 0.8,
+      });
+
+      gsap.timeline({
         onComplete: () => {
+          // Hand off to the hero, then the column panels swipe up one by one.
           onComplete();
-          gsap.to(overlayRef.current, {
-            yPercent: -100,
-            duration: 0.9,
-            ease: 'power4.inOut',
-            onComplete: () => setVisible(false),
-          });
+          gsap.timeline({ onComplete: () => setVisible(false) })
+            .to(contentRef.current, { opacity: 0, y: -28, duration: 0.4, ease: 'power2.in' }, 0)
+            .to(panelRefs.current, {
+              yPercent: -100,
+              duration: 0.7,
+              ease: 'power4.inOut',
+              stagger: 0.09,
+            }, 0.2);
         },
-      });
-
-      // greetings, one after another
-      GREETINGS.forEach((word, i) => {
-        tl.call(() => {
-          greet.textContent = word;
-          greet.style.fontFamily = i === 2 ? 'var(--font-kannada), sans-serif' : '';
-        }, [], i * 0.38)
-          .fromTo(greet, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.22, ease: 'power2.out' }, i * 0.38);
-      });
-
-      const nameAt = GREETINGS.length * 0.38 - 0.1;
-      tl.to(greet, { opacity: 0, duration: 0.2 }, nameAt)
-        .to(nameRef.current, { yPercent: 0, duration: 0.9, ease: 'power4.out' }, nameAt + 0.1)
-        .to(roleRef.current, { opacity: 1, y: 0, duration: 0.6, ease: 'power3.out' }, nameAt + 0.5)
-        .to(barRef.current, { scaleX: 1, duration: 1.4, ease: 'power2.inOut' }, 0)
+      })
+        // corner meta rows
+        .to(topMetaRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.15)
+        .to(bottomMetaRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, 0.25)
+        // greeting: per-letter masked slide-up, still dimmed
+        .to(letterRefs.current, { yPercent: 0, duration: 0.7, ease: 'power4.out', stagger: 0.05 }, 0.3)
+        .to(quoteRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '-=0.3')
+        // the loader: WELCOME ignites letter by letter as the progress meter
+        .to(letterRefs.current, { opacity: 1, color: '#1B1830', duration: 0.35, ease: 'power1.inOut', stagger: 0.2 }, '-=0.15')
         .to(
-          { n: 0 },
+          wrapRefs.current,
           {
-            n: 100,
-            duration: 1.4,
-            ease: 'power2.inOut',
-            onUpdate() {
-              if (countRef.current) countRef.current.textContent = String(Math.round(this.targets()[0].n)).padStart(3, '0');
-            },
+            filter: 'drop-shadow(0 0 14px rgba(139,120,240,0.65)) drop-shadow(0 0 36px rgba(139,120,240,0.4))',
+            duration: 0.35,
+            ease: 'power1.inOut',
+            stagger: 0.2,
           },
-          0,
+          '<',
         )
-        .to({}, { duration: 0.35 });
+        // hold for a beat before the panels lift
+        .to({}, { duration: 0.3 });
     });
 
     return () => ctx.revert();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!visible) return null;
@@ -83,41 +88,79 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[500] flex select-none flex-col justify-between bg-ink px-6 py-8 text-paper sm:px-12 sm:py-10"
+      className="fixed inset-0 z-[500] will-change-transform"
     >
-      <div className="flex items-center justify-between text-xs uppercase tracking-[0.3em] text-paper/50">
-        <span>Portfolio</span>
-        <span>Bengaluru · IN</span>
+      {/* Column panels — the exit swipes them up one by one; the 1px overlap
+          hides subpixel seams between them while idle */}
+      <div aria-hidden className="absolute inset-0 flex">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div
+            key={i}
+            ref={(el) => { panelRefs.current[i] = el; }}
+            className="flex-1 -ml-px first:ml-0 bg-gradient-to-b from-[#F8F6FD] to-[#ECEBF8] will-change-transform"
+          />
+        ))}
       </div>
+      <div
+        ref={contentRef}
+        className="relative h-full w-full flex flex-col justify-between overflow-hidden px-6 sm:px-10 lg:px-16 py-7 sm:py-8"
+      >
+        {/* soft glowing orbs */}
+        <div aria-hidden className="blob pointer-events-none absolute -left-24 top-1/4 h-80 w-80 rounded-full bg-[#CFC6F7]/70 blur-3xl" />
+        <div aria-hidden className="blob pointer-events-none absolute -right-20 bottom-1/4 h-96 w-96 rounded-full bg-[#BFDDF5]/70 blur-3xl [animation-delay:-5s]" />
+        <div aria-hidden className="blob pointer-events-none absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F4CFE6]/50 blur-3xl [animation-delay:-9s]" />
 
-      <div className="relative text-center">
-        <p
-          ref={greetRef}
-          className="absolute inset-x-0 -top-14 font-serif text-2xl italic text-paper/70 sm:-top-16 sm:text-4xl"
-        />
-        <div className="overflow-hidden pb-3">
+        {/* Top meta row */}
+        <div
+          ref={topMetaRef}
+          className="flex items-center justify-between relative text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.3em] text-[#6F6A93] select-none"
+        >
+          <span>Meghana N — Portfolio</span>
+          <span>2026</span>
+        </div>
+
+        {/* Center: greeting + quote */}
+        <div className="relative flex flex-col items-center gap-5 select-none">
           <h1
-            ref={nameRef}
-            className="font-serif text-[clamp(3.2rem,12vw,9rem)] font-medium leading-[1.05] tracking-tight"
+            aria-label="Welcome"
+            className="flex justify-center text-[clamp(3rem,12vw,11rem)] font-semibold uppercase tracking-tight leading-none text-[#8E88B0]"
           >
-            Meghana <span className="italic text-paper/45">N</span>
+            {greeting.map((letter, i) => (
+              <span
+                key={i}
+                aria-hidden
+                ref={(el) => { wrapRefs.current[i] = el; }}
+                className="inline-block overflow-hidden pb-[0.08em] -mb-[0.08em]"
+              >
+                <span
+                  ref={(el) => { letterRefs.current[i] = el; }}
+                  className="inline-block will-change-transform"
+                >
+                  {letter}
+                </span>
+              </span>
+            ))}
           </h1>
+          <p
+            ref={quoteRef}
+            className="max-w-[90vw] text-center text-[11px] sm:text-xs font-medium uppercase tracking-[0.35em] text-[#6F6A93]"
+          >
+            Designing AI systems that ship.
+          </p>
         </div>
-        <p ref={roleRef} className="mt-2 text-xs uppercase tracking-[0.28em] text-paper/55 sm:text-sm">
-          Solution design · RAG · Machine learning
-        </p>
-      </div>
 
-      <div>
-        <div className="mb-4 flex items-end justify-between">
-          <span ref={countRef} className="font-serif text-5xl leading-none tabular-nums sm:text-7xl">
-            000
+        {/* Bottom: quiet loading label */}
+        <div
+          ref={bottomMetaRef}
+          className="relative flex items-center justify-center select-none"
+        >
+          <span
+            ref={loadingRef}
+            className="glass rounded-full px-6 py-2 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.3em] text-[#6F6A93]"
+          >
+            Loading
           </span>
-          <span className="text-xs uppercase tracking-[0.3em] text-paper/50">Loading</span>
         </div>
-        <span className="block h-px w-full overflow-hidden bg-paper/15">
-          <span ref={barRef} className="block h-full w-full origin-left bg-paper" />
-        </span>
       </div>
     </div>
   );
