@@ -28,7 +28,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
 
     const ctx = gsap.context(() => {
       // start hidden / dimmed
-      gsap.set(letterRefs.current, { yPercent: 115, opacity: 0.3, color: '#8E88B0' });
+      gsap.set(letterRefs.current, { yPercent: 115, opacity: 0.3, color: '#B3AEA3' });
       gsap.set([topMetaRef.current, quoteRef.current, bottomMetaRef.current], { opacity: 0, y: 14 });
 
       // Loading label: soft breathing pulse while the word fills.
@@ -62,7 +62,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         .to(letterRefs.current, { yPercent: 0, duration: 0.7, ease: 'power4.out', stagger: 0.05 }, 0.3)
         .to(quoteRef.current, { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' }, '-=0.3')
         // the loader: WELCOME ignites letter by letter as the progress meter
-        .to(letterRefs.current, { opacity: 1, color: '#1B1830', duration: 0.35, ease: 'power1.inOut', stagger: 0.2 }, '-=0.15')
+        .to(letterRefs.current, { opacity: 1, color: '#131110', duration: 0.35, ease: 'power1.inOut', stagger: 0.2 }, '-=0.15')
         // hold for a beat before the panels lift
         .to({}, { duration: 0.3 });
     });
@@ -85,7 +85,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
           <div
             key={i}
             ref={(el) => { panelRefs.current[i] = el; }}
-            className="flex-1 -ml-px first:ml-0 bg-gradient-to-b from-[#F8F6FD] to-[#ECEBF8] will-change-transform"
+            className="flex-1 -ml-px first:ml-0 bg-gradient-to-b from-[#F6F3EC] to-[#EAE6DE] will-change-transform"
           />
         ))}
       </div>
@@ -97,7 +97,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         {/* Top meta row */}
         <div
           ref={topMetaRef}
-          className="flex items-center justify-between relative font-serif text-sm italic tracking-wide text-[#6F6A93] select-none"
+          className="flex items-center justify-between relative font-serif text-sm italic tracking-wide text-[#6B665E] select-none"
         >
           <span>Meghana N</span>
           <span>2026</span>
@@ -107,7 +107,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         <div className="relative flex flex-col items-center gap-0 select-none">
           <h1
             aria-label="Welcome"
-            className="flex justify-center text-[clamp(3rem,12vw,11rem)] font-serif font-medium tracking-tight leading-[0.9] text-[#8E88B0]"
+            className="flex justify-center text-[clamp(3rem,12vw,11rem)] font-serif font-medium tracking-tight leading-[0.9] text-[#B3AEA3]"
           >
             {greeting.map((letter, i) => (
               <span
@@ -126,7 +126,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
           </h1>
           <p
             ref={quoteRef}
-            className="mt-0 max-w-[90vw] text-center font-serif text-xl italic leading-none text-[#4B4673] sm:-mt-1 sm:text-4xl"
+            className="mt-0 max-w-[90vw] text-center font-serif text-xl italic leading-none text-[#3A3631] sm:-mt-1 sm:text-4xl"
           >
             To my portfolio
           </p>
@@ -139,7 +139,7 @@ export default function WelcomeScreen({ onComplete }: { onComplete: () => void }
         >
           <span
             ref={loadingRef}
-            className="glass rounded-full px-6 py-2 font-serif text-sm italic tracking-wide text-[#6F6A93]"
+            className="glass rounded-full px-6 py-2 font-serif text-sm italic tracking-wide text-[#6B665E]"
           >
             Loading
           </span>
