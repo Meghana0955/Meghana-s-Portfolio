@@ -1,21 +1,29 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Fraunces, DM_Sans } from "next/font/google";
+import { Playfair_Display, Inter, Noto_Sans_Kannada } from "next/font/google";
 import Header from "./components/Navigation";
 import { Analytics } from "@vercel/analytics/next";
 import SmoothScroll from "./components/SmoothScroll";
 import ScrollProgress from "./components/ScrollProgress";
 
-const display = Fraunces({
+const display = Playfair_Display({
   subsets: ["latin"],
   style: ["normal", "italic"],
   variable: "--font-display",
   display: "swap",
 });
 
-const body = DM_Sans({
+const body = Inter({
   subsets: ["latin"],
   variable: "--font-body",
+  display: "swap",
+});
+
+// Used for the Kannada greeting on the welcome screen.
+const kannada = Noto_Sans_Kannada({
+  subsets: ["kannada"],
+  weight: ["400", "500"],
+  variable: "--font-kannada",
   display: "swap",
 });
 
@@ -33,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${display.variable} ${body.variable} antialiased`}>
+      <body className={`${display.variable} ${body.variable} ${kannada.variable} antialiased`}>
         <SmoothScroll />
         <ScrollProgress />
         <Header />

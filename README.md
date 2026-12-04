@@ -34,6 +34,6 @@ EMAIL_PASS=your-gmail-app-password
 ## Customising
 
 - **Content:** each section lives in `app/components/` (`Home.tsx`, `About.tsx`, `Project.tsx`, `Recognition.tsx`, `Connect.tsx`).
-- **Colours & fonts:** theme tokens are in `app/globals.css`; fonts (Fraunces + DM Sans) are set in `app/layout.tsx`.
+- **Colours & fonts:** theme tokens are in `app/globals.css`; fonts (Playfair Display + Inter) are set in `app/layout.tsx`.
 - **Project links:** set each project's `link` in `Project.tsx` to its exact GitHub repository.
 - **Resume:** `public/Meghana_N.pdf`.
