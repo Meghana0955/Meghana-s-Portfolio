@@ -1,17 +1,25 @@
 # Meghana N — Portfolio
 
-Personal portfolio of Meghana N, a final-year B.Tech (Computer Science Engineering — Data Science) student at Dayananda Sagar University, Bengaluru. Built with **Next.js 15**, **Tailwind CSS 4**, **GSAP** and **Framer Motion**.
+**Live site:** <https://meghana-s-portfolio-seven.vercel.app>
+
+Personal portfolio of Meghana N, a final-year B.Tech (Computer Science Engineering — Data Science) student at Dayananda Sagar University, Bengaluru, looking for a Junior Solutions Architect Intern role. Built with **Next.js 15**, **React 19**, **Tailwind CSS 4**, **GSAP** and **Framer Motion**.
 
 ## Sections
 
 | Section | What's in it |
 |---|---|
-| **Welcome** | White intro screen with an iris-close transition |
-| **Hero** | Intro, rotating focus areas, key stats |
-| **About** | Bio, education card, grouped skill cards |
-| **Projects** | Climate RAG Assistant, AI Interview Monitoring System, DCGAN chest X-ray generator |
-| **Recognition** | Hackathon awards timeline + certifications |
-| **Contact** | Working contact form (Nodemailer) and social links |
+| **Welcome** | Intro screen where WELCOME lights up letter by letter, then column panels swipe away |
+| **Hero** | Centered intro, rotating focus areas (solution design, RAG & LLM apps, API integration, computer vision), key stats |
+| **About** | Bio, education card, grouped skill cards (APIs, programming, cloud, AI/ML, data) |
+| **Projects** | Top three featured projects (Climate Almanac, Orange Defect Classification, RADA) plus a "Show all projects" list pulled live from GitHub |
+| **Recognition** | Hackathon awards timeline (NASA Space Apps, Hackverse, Smart India Hackathon) and certifications |
+| **Contact** | Working contact form (Nodemailer) plus email, phone, GitHub and LinkedIn |
+
+## Design
+
+- Warm cream and near-black palette with a frosted-glass card style (`.glass`, `.glow` in `app/globals.css`)
+- **Playfair Display** for headings, **Poppins** for body text (loaded with `next/font`)
+- Scroll-triggered reveals, smooth scrolling (Lenis) and a reduced-motion fallback
 
 ## Getting started
 
@@ -31,9 +39,30 @@ EMAIL_USER=your-gmail-address
 EMAIL_PASS=your-gmail-app-password
 ```
 
+On Vercel, add the same two variables under **Project Settings → Environment Variables**.
+
+## Project structure
+
+```
+app/
+├── components/     # Home (hero), About, Project, Recognition, Connect, WelcomeScreen, Navigation
+├── data/
+│   ├── site.ts     # email, phone, GitHub, LinkedIn, resume path
+│   └── projects.ts # featured projects, excluded repos, name overrides, offline fallback list
+├── api/contact/    # Nodemailer route
+└── globals.css     # theme tokens, glass utilities, animations
+public/
+└── Meghana_N.pdf   # resume
+```
+
 ## Customising
 
-- **Content:** each section lives in `app/components/` (`Home.tsx`, `About.tsx`, `Project.tsx`, `Recognition.tsx`, `Connect.tsx`).
-- **Colours & fonts:** theme tokens are in `app/globals.css`; fonts (Playfair Display + Poppins) are set in `app/layout.tsx`.
-- **Project links:** set each project's `link` in `Project.tsx` to its exact GitHub repository.
-- **Resume:** `public/Meghana_N.pdf`.
+- **Contact details and links:** `app/data/site.ts` (used by the Contact section).
+- **Featured projects:** `FEATURED` in `app/data/projects.ts`. Every other public repository is fetched from the GitHub API at runtime (cached per session), with `FALLBACK_REPOS` used if the API is unavailable. Add a repo name to `EXCLUDED_REPOS` to hide it.
+- **Colours:** theme tokens in `app/globals.css`. If you change a token, stop the dev server, delete `.next`, and start it again.
+- **Fonts:** set in `app/layout.tsx`.
+- **Resume:** replace `public/Meghana_N.pdf`.
+
+## Deployment
+
+The site is deployed on [Vercel](https://vercel.com). Pushes to `main` trigger a production deployment; pull requests get preview deployments.
