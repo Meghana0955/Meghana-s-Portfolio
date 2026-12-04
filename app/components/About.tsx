@@ -11,7 +11,7 @@ const SKILLS = [
 
 export default function About() {
   return (
-    <section id="about" className="bg-white">
+    <section id="about">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:py-32">
         <p className="reveal mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">About me</p>
 
@@ -41,7 +41,7 @@ export default function About() {
           </div>
 
           {/* Education card */}
-          <aside className="reveal self-start rounded-3xl bg-mist p-8 text-ink">
+          <aside className="reveal self-start glass glow rounded-3xl p-8 text-ink">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink/50">Education</p>
             <h3 className="mt-4 font-serif text-2xl leading-snug">Dayananda Sagar University</h3>
             <p className="mt-2 text-sm leading-relaxed text-ink/70">
@@ -61,11 +61,11 @@ export default function About() {
         </h3>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {SKILLS.map((group) => (
-            <div key={group.title} className={`reveal lift rounded-3xl p-7 ${group.tone}`}>
+            <div key={group.title} className={`reveal lift glass glow rounded-3xl p-7`}>
               <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-ink">{group.title}</h4>
               <ul className="mt-5 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <li key={item} className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-ink/80">
+                  <li key={item} className="rounded-full bg-white/80 px-3.5 py-1.5 text-sm font-medium text-ink/80">
                     {item}
                   </li>
                 ))}

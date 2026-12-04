@@ -10,7 +10,6 @@ import {
   type RepoCard,
 } from '../data/projects';
 
-const TONES = ['bg-blush', 'bg-mist', 'bg-lilac'];
 const API = `https://api.github.com/users/${SITE.githubHandle}/repos?per_page=100&sort=pushed`;
 const CACHE_KEY = 'gh-repos-v1';
 
@@ -63,7 +62,7 @@ export default function Projects() {
   );
 
   return (
-    <section id="projects" className="bg-white">
+    <section id="projects">
       <div className="mx-auto max-w-6xl px-6 py-24 sm:px-10 lg:py-32">
         <div className="mb-16 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
@@ -87,7 +86,7 @@ export default function Projects() {
           {FEATURED.map((p, i) => (
             <article
               key={p.repo}
-              className={`reveal lift grid gap-8 rounded-[2rem] ${TONES[i % TONES.length]} p-8 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-12`}
+              className={`reveal lift glass glow grid gap-8 rounded-[2rem] p-8 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14 lg:p-12`}
             >
               <div className="flex flex-col">
                 <span className="font-serif text-6xl italic leading-none text-ink/20">0{i + 1}</span>
@@ -145,7 +144,7 @@ export default function Projects() {
                 <article
                   key={r.name}
                   style={{ animationDelay: `${Math.min(i, 8) * 50}ms` }}
-                  className="fade-up lift flex flex-col rounded-3xl bg-paper p-7"
+                  className="fade-up lift glass glow flex flex-col rounded-3xl p-7"
                 >
                   <h4 className="font-serif text-xl leading-snug text-ink">{prettify(r.name)}</h4>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-ink/65">

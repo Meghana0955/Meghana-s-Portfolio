@@ -63,10 +63,10 @@ export default function Connect() {
   };
 
   const input =
-    'w-full rounded-2xl border-2 border-transparent bg-paper px-5 py-4 text-base text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-coral disabled:opacity-50';
+    'w-full rounded-2xl border-2 border-transparent bg-white/70 px-5 py-4 text-base text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-coral disabled:opacity-50';
 
   return (
-    <section id="contact" className="bg-blush">
+    <section id="contact" className="bg-blush/50">
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-24 sm:px-10 lg:pt-32">
         <p className="reveal mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-coral">Contact</p>
         <h2 className="reveal max-w-3xl font-serif text-4xl leading-tight tracking-tight text-ink sm:text-5xl lg:text-7xl">
@@ -78,7 +78,7 @@ export default function Connect() {
           <div className="reveal space-y-4">
             <a
               href={`mailto:${EMAIL}`}
-              className="lift block rounded-3xl bg-white p-7 text-ink"
+              className="lift glass glow block rounded-3xl p-7 text-ink"
             >
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-ink/45">Email</p>
               <p className="mt-3 font-serif text-xl sm:text-2xl lg:text-[1.6rem] [overflow-wrap:anywhere]">{EMAIL}</p>
@@ -89,7 +89,7 @@ export default function Connect() {
                 href={l.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="lift flex items-center justify-between rounded-3xl bg-white p-6"
+                className="lift glass glow flex items-center justify-between rounded-3xl p-6"
               >
                 <span>
                   <span className="block text-xs font-semibold uppercase tracking-[0.18em] text-ink/45">{l.label}</span>
@@ -102,7 +102,7 @@ export default function Connect() {
           </div>
 
           {/* Form */}
-          <div className="reveal rounded-[2rem] bg-white p-7 shadow-[0_30px_60px_-35px_rgba(34,16,58,0.4)] sm:p-10">
+          <div className="reveal glass rounded-[2rem] p-7 sm:p-10">
             {status === 'success' ? (
               <div className="flex min-h-[22rem] flex-col items-start justify-center gap-4">
                 <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">✓</div>
