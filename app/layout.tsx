@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Playfair_Display, Inter, Noto_Sans_Kannada } from "next/font/google";
+import { Playfair_Display, Poppins, Noto_Sans_Kannada } from "next/font/google";
 import Header from "./components/Navigation";
 import { Analytics } from "@vercel/analytics/next";
 import SmoothScroll from "./components/SmoothScroll";
@@ -13,8 +13,9 @@ const display = Playfair_Display({
   display: "swap",
 });
 
-const body = Inter({
+const body = Poppins({
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
   variable: "--font-body",
   display: "swap",
 });
