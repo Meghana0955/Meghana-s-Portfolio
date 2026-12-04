@@ -28,16 +28,15 @@ export default function About() {
                 <strong className="font-semibold text-ink">9.17/10</strong>.
               </p>
               <p>
-                I focus on <strong className="font-semibold text-ink">technical solution design</strong>:
-                translating requirements into working systems, integrating third-party APIs and deploying to
-                production with Python and FastAPI.
+                I have hands-on experience with Python, SQL, data analysis, machine learning, deep learning and
+                AI-based applications. My projects span data preprocessing, model development, databases, REST APIs
+                and data visualization.
               </p>
               <p>
-                I&apos;ve gathered requirements directly from customers in the field and presented
-                proof-of-concept solutions at national and international hackathons. I&apos;m currently looking
-                for a <strong className="font-semibold text-ink">Junior Solutions Architect Intern</strong> role.
+                With a strong foundation in DBMS, statistics and problem solving, I&apos;m interested in applying
+                data science to real-world business problems.
               </p>
-              </div>
+            </div>
           </div>
 
           {/* Education card */}
