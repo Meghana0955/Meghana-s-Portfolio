@@ -71,3 +71,11 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Entrance for cards that mount after the page's reveal pass (e.g. "show more"). */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-up { animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } }
